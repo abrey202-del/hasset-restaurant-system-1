@@ -21,9 +21,9 @@ export async function POST(request: Request) {
       )
     }
 
-    // Update user role
+    // Update user role in app_metadata (required by middleware)
     const { data, error } = await supabase.auth.admin.updateUserById(user.id, {
-      user_metadata: { role }
+      app_metadata: { role }
     })
 
     if (error) {

@@ -50,9 +50,9 @@ export async function POST() {
         if (error) {
           console.error(`Error creating user ${account.email}:`, error)
         } else {
-          // Store role in user metadata
+          // Store role in app metadata (required by middleware)
           await supabase.auth.admin.updateUserById(data.user!.id, {
-            user_metadata: { role: account.role }
+            app_metadata: { role: account.role }
           })
 
           createdAccounts.push({
